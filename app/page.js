@@ -1,95 +1,44 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+'use client';
+import {Tabs, Collapse} from 'antd';
 
+const {TabPane} = Tabs;
+const {Panel} = Collapse;
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>app/page.js</code>.
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+    <div style={{ minHeight: "100vh", padding: "50px 30px 50px 30px", justifyContent: "center" }}>
+      <h1 style={{ textAlign: "center" }}>Tabs & Collapse Example</h1>
+      <h1 style={{ textAlign: "center" }}>TEPAN</h1>
+      
+      <div style={{ maxWidth: "600px", margin: "0 auto", marginTop: "50px" }}>
+        <Tabs defaultActiveKey="1" centered>
+        <TabPane tab='Profile' key="1">
+          <p style={{ textAlign: "center", fontSize: "20px" }}>Welcome to my profile</p>
+        </TabPane>
+        <TabPane tab='Settings' key="2">
+          <Collapse accordion>
+            <Panel header="Change Password" key="1">
+              <p>To change your password, go to the settings page and click on 'Change Password'.</p>
+            </Panel>
+            <Panel header="Privacy Settings" key="2">
+              <p>You can adjust your privacy settings in the settings page under 'Privacy'.</p>
+            </Panel>
+            <Panel header="Notification Settings" key="3">
+              <p>Manage your notification preferences in the settings page under 'Notifications'.</p>
+            </Panel>
+          </Collapse>
+        </TabPane>
+        <TabPane tab='Help' key="3">
+          <Collapse accordion>
+            <Panel header="FAQ 1" key="1">
+              <p>This is the answer to FAQ 1.</p>
+            </Panel>
+            <Panel header="FAQ 2" key="2">
+              <p>This is the answer to FAQ 2.</p>
+            </Panel>
+          </Collapse>
+        </TabPane>
+      </Tabs>
+      </div>
     </div>
   );
 }
